@@ -1,0 +1,3 @@
+import{esc}from"./store.js";
+export const view=(d,g)=>{const cur=d.grupos.find(x=>x.id===g)||d.grupos[0];
+return`<h1>Partes de la moto</h1><p>Lo esencial, sin tecnicismos. Toca cada parte para ver qué hace.</p><div class="chips">${d.grupos.map(x=>`<a class="chip ${x.id===cur.id?"on":""}" href="#/partes/${x.id}">${x.e} ${esc(x.n)}</a>`).join("")}</div><p class="sit">${esc(cur.d)}</p>${cur.partes.map(p=>`<details class="card part"><summary><span class="big">${p.e}</span><b>${esc(p.n)}</b></summary><p><b>Qué hace:</b> ${esc(p.q)}</p><p><b>Para ti:</b> ${esc(p.m)}</p></details>`).join("")}<p class="src">Fuentes: ${d.fuentes.map(f=>`<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.n)}</a>`).join(" · ")}</p>`};

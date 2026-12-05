@@ -1,4 +1,4 @@
-const V="moto-v1",A=["./","index.html","css/styles.css","js/app.js","js/store.js","js/views.js","data/tips.json","manifest.webmanifest","icons/icon.svg"];
+const V="moto-v2",A=["./","index.html","css/styles.css","js/app.js","js/store.js","js/views.js","js/ruta.js","js/partes.js","data/tips.json","data/rutas.json","data/partes.json","manifest.webmanifest","icons/icon.svg"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{const c=n.clone();caches.open(V).then(x=>x.put(e.request,c));return n}).catch(()=>caches.match("index.html"))))});
