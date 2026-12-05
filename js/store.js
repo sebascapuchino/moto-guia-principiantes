@@ -1,0 +1,11 @@
+const K="motoguia:v1";
+const base={cls:null,fav:[],done:[],quiz:{},chk:{},km:0};
+export const get=()=>{try{return{...base,...JSON.parse(localStorage.getItem(K)||"{}")}}catch{return{...base}}};
+export const set=p=>{const s={...get(),...p};localStorage.setItem(K,JSON.stringify(s));return s};
+export const toggle=(key,id)=>{const s=get(),a=new Set(s[key]);a.has(id)?a.delete(id):a.add(id);return set({[key]:[...a]})};
+export const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+export const norm=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+export const tipsFor=(d,cls,topic)=>d.tips.filter(t=>(!topic||t.topicId===topic)&&(t.classId==="all"||t.classId===cls));
+export const search=(d,q,cls)=>{const n=norm(q);return n?tipsFor(d,cls).filter(t=>norm([t.title,t.summary,...t.steps].join(" ")).includes(n)):[]};
+export const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+export const makeQuiz=(tips,n=5)=>{const pool=tips.filter(t=>t.summary);return shuffle(pool).slice(0,n).map(t=>{const w=shuffle(pool.filter(x=>x.id!==t.id)).slice(0,2).map(x=>x.summary);return{id:t.id,q:"¿Cuál describe: «"+t.title+"»?",a:t.summary,opts:shuffle([t.summary,...w])}})};
